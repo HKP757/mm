@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maruf Hassan | Academic Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --primary:#0a6ebd;
+      --secondary:#0fb9b1;
+      --dark:#1e272e;
+      --light:#f5f6fa;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:var(--light);
+      color:#222;
+    }
+
+    /* ===== HOME HEADER ===== */
+    header.home{
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      color:#fff;
+      padding:40px 20px;
+    }
+
+    .home-wrap{
+      max-width:1200px;
+      margin:auto;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .home-text{
+      flex:1 1 600px;
+      padding:20px;
+    }
+
+    .home-text h1{font-size:3rem;margin-bottom:10px}
+    .home-text h3{font-size:1.6rem;margin-bottom:10px}
+    .home-text p{line-height:1.8;margin-bottom:12px}
+
+    .home-photo{
+      flex:0 0 300px;
+      text-align:center;
+    }
+
+    .home-photo img{
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      border:6px solid #fff;
+      object-fit:cover;
+    }
+
+    /* ===== NAV ===== */
+    .nav{
+      background:var(--dark);
+      color:#fff;
+    }
+
+    .menu-btn{
+      font-size:2rem;
+      padding:15px;
+      cursor:pointer;
+    }
+
+    #menu{
+      display:none;
+      list-style:none;
+      margin:0;
+      padding:0;
+    }
+
+    #menu.show{display:block}
+
+    #menu li{
+      padding:15px;
+      border-bottom:1px solid rgba(255,255,255,.15);
+      cursor:pointer;
+    }
+
+    #menu li:hover{
+      background:var(--primary);
+    }
+
+    /* ===== PAGES ===== */
+    .page{
+      max-width:1200px;
+      margin:40px auto;
+      padding:0 20px;
+      display:none;
+    }
+
+    .page.active{display:block}
+
+    .list-serial{
+      list-style:decimal;
+      margin-left:25px;
+      line-height:1.9;
+      font-size:1.1rem;
+    }
+
+    /* ===== COLLEGE ===== */
+    .college-structure{
+      background:#fff;
+      border-radius:10px;
+      padding:25px;
+    }
+
+    .college-structure img{
+      max-width:180px;
+      display:block;
+      margin:0 auto 20px;
+    }
+
+    .college-photos{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .college-photos img{
+      width:100%;
+      border-radius:10px;
+    }
+
+    /* ===== QUOTES ===== */
+    .quotes-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .quote-card{
+      background:#fff;
+      padding:20px;
+      border-radius:10px;
+      text-align:center;
+      box-shadow:0 5px 15px rgba(0,0,0,.08);
+    }
+
+    .quote-card img{
+      width:100%;
+      border-radius:8px;
+      margin-bottom:10px;
+    }
+
+    /* ===== SONG ===== */
+    .song-box{
+      background:#000;
+      color:#0ff;
+      padding:30px;
+      margin:40px 0;
+      border-radius:10px;
+      text-align:center;
+    }
+
+    .song-line{
+      font-size:1.2rem;
+      display:none;
+    }
+
+    .song-line.active{display:block}
+
+    /* ===== FOOTER ===== */
+    footer{
+      text-align:center;
+      background:var(--dark);
+      color:#fff;
+      padding:20px;
+      margin-top:40px;
+    }
+
+    @media(max-width:768px){
+      .home-wrap{flex-direction:column;text-align:center}
+      .home-photo{margin-top:20px}
+    }
+	<style>
+  :root{
+    --primary:#0a6ebd;
+    --secondary:#0fb9b1;
+    --dark:#1e272e;
+    --light:#f5f6fa;
+  }
+
+  body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--light);
+    color:#222;
+  }
+
+  /* 🎧 Lines That Inspire Me */
+  .song-title{
+    font-size:1.6rem;
+    margin-bottom:20px;
+    background:linear-gradient(90deg,#00ffff,#ff00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+</style>
+  </style>
+  <style>
+  /* ===== PHOTO GALLERY ===== */
+  .photo-gallery{
+    max-width:1200px;
+    margin:50px auto;
+    padding:0 20px;
+    text-align:center;
+  }
+
+  .photo-gallery h2{
+    font-size:1.8rem;
+    margin-bottom:25px;
+    background: linear-gradient(90deg,#00ffff,#ff00ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+  }
+
+  .gallery-grid img{
+    width:90%;
+    height:270px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
+  }
+
+  .gallery-grid img:hover{
+    transform: scale(1.05 rotateY(10deg) rotateX(5deg);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+  }
+</style>
+
+
+</head>
+
+<body>
+
+<!-- ===== HOME ===== -->
+<header class="home" id="home">
+  <div class="home-wrap">
+
+    <!-- INTRODUCTION (SCROLL TARGET) -->
+    <div class="home-text" id="introduction">
+      <h1>Maruf Hassan</h1>
+      <h3>Computer Science & Engineering Student</h3>
+      <p><b>Hailakandi Polytechnic Engineering College</b></p>
+
+      <p>
+        I am Maruf Hassan, a dedicated Computer Science & Engineering student
+        with a strong interest in technology, education, and digital platforms.
+        This academic website is designed in a structured and professional way
+        to help students easily access semester-wise notes and academic resources.
+        My goal is to build discipline, consistency, and technical excellence
+        while supporting fellow students through organized learning systems.
+      </p>
+    </div>
+
+    <div class="home-photo">
+      <img src="WhatsApp Image 2025-12-23 at 3.30.40 PM.jpeg" alt="Maruf Hassan">
+    </div>
+
+  </div>
+</header>
+
+<!-- ===== NAV ===== -->
+<nav class="nav">
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  
+  <ul id="menu">
+    <li onclick="showPage('home-extra')">Home</li>
+    <li onclick="scrollIntro()">My Introduction</li>
+    <li onclick="showPage('sem1')">1st Semester</li>
+    <li onclick="showPage('sem2')">2nd Semester</li>
+    <li onclick="showPage('books')">Books</li>
+    <li onclick="showPage('pyq')">PYQ</li>
+    <li onclick="showPage('syllabus')">Syllabus</li>
+    <li onclick="showPage('branches')">Branches</li>
+    <li onclick="showPage('notice')">Notice HKP</li>
+  </ul>
+</nav>
+
+<!-- ===== HOME EXTRA ===== -->
+<section class="page active" id="home-extra">
+
+<!-- ==== PHOTO GALLERY ==== -->
+<section class="photo-gallery">
+  <h2 class="gallery-title">🌟 Moments That Inspire, Stories That Motivate, and Photos That Speak Louder Than Words Ever Could</h2>
+  <div class="gallery-grid">
+    <section class="page active" id="home-extra">
+
+  <!-- === PHOTO GALLERY ADD HERE === -->
+  <section class="photo-gallery">
+    <div class="gallery-grid">
+      <section class="photo-gallery">
+  <div class="gallery-grid">
+
+    <div class="photo-card">
+      <img src="WhatsApp Image 2025-12-23 at 10.27.30 PMmm.jpeg" alt="Photo 1">
+      <p class="photo-quote">🌟 Life is meant to be enjoyed fully; laugh loud, explore boldly, and savor every moment.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="WhatsApp Image 2025-12-23 at 10.59.46 PM.jpeg" alt="Photo 2">
+      <p class="photo-quote">🌊 Challenges flow like rivers, sometimes calm, sometimes wild, but always teaching resilience.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="WhatsApp Image 2025-12-23 at 10.27.10 PM.jpeg" alt="Photo 3">
+      <p class="photo-quote">🔥 Attitude is the brush with which you paint your destiny; stay bold, stay unstoppable.</p>
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+.photo-gallery{
+  max-width:1000px;
+  margin:50px auto;
+  padding:0 20px;
+}
+
+.photo-gallery h2{
+  text-align:center;
+  font-size:2.2rem;
+  margin-bottom:30px;
+  background: linear-gradient(90deg, #00ffff, #ff00ff, #ffea00);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:9px;
+}
+
+.photo-card{
+  position:relative;
+  text-align:center;
+  background:#111;
+  padding:15px;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 15px 40px rgba(0,0,0,0.3);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.photo-card img{
+  width:100%;
+  border-radius:15px;
+  object-fit:cover;
+  transition: transform 0.5s ease, filter 0.5s ease;
+  filter: brightness(0.9) saturate(1.2);
+}
+
+.photo-card:hover img{
+  transform: scale(1.1) rotate(-1deg);
+  filter: brightness(1) saturate(1.5) drop-shadow(0 0 15px #0ff);
+}
+
+.photo-quote{
+  margin-top:15px;
+  font-size:1rem;
+  line-height:1.6;
+  color:#fff;
+  font-weight:600;
+  background: linear-gradient(135deg,#ff00ff,#00ffff,#ffea00);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-style:italic;
+  letter-spacing:0.5px;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.photo-card:hover .photo-quote{
+  transform: scale(1.05);
+  text-shadow: 0 0 10px #ff00ff, 0 0 15px #0ff;
+}
+</style>
+    </div>
+  </section>
+</section>
+  </div>
+</section>
+  <div class="song-box">
+  <h2 class="song-title">🎧 Lines That Inspire Me</h2>
+
+  <div class="song-line active">Tere Dil Pe Haq Mera Hai</div>
+  <div class="song-line">Tu Sanam Beshaq Mera</div>
+  <div class="song-line">Fir Lakeerein Ho Ya Na Ho</div>
+  <div class="song-line">Tu Mera Hai Tu Mera Hai</div>
+
+  <div class="song-line">Jo Tu Aag Hai Haan To Fir Mujhe</div>
+  <div class="song-line">Jalne Ka Shauk Hai Jalne Ka Shauk Hai</div>
+  <div class="song-line">Marne Se Kahin Zyada Haan Tujhe</div>
+  <div class="song-line">Khone Ka Khauf Hai Khone Ka Khauf Hai</div>
+
+  <div class="song-line">Tu Chahiye Mujhe Chahe Kahe Ise</div>
+  <div class="song-line">Mera Junoon Ya Fir Tu Zid Meri</div>
+
+  <div class="song-line">Tu Hi Armaan Tu Hi Sach Hai</div>
+  <div class="song-line">Keh Rahi Deewaniyat Hai</div>
+  <div class="song-line">Main Yeh Dil Pe Likh Chuka Hoon</div>
+  <div class="song-line">Tu Mera Hai Tu Mera Hai</div>
+
+  <div class="song-line">Tere Aage Zindagi Ki</div>
+  <div class="song-line">Khaakh Jitni Ahamiyat Hai</div>
+  <div class="song-line">Faisla Main Kar Chuka Hoon</div>
+  <div class="song-line">Tu Mera Main Bhi Hoon Bas Tera</div>
+
+  <div class="song-line">Paane Ki Tujhko Hasrat Liye Hi</div>
+  <div class="song-line">Raaton Ko Main Jagta Hoon</div>
+  <div class="song-line">Kyun Jane Phir Bhi Dushman Teri Do</div>
+  <div class="song-line">Aankhon Ko Main Lagta Hu</div>
+
+  <div class="song-line">Kahe Na Chahe Tu Mujhe</div>
+  <div class="song-line">Karunga Tujhe Ishq Main</div>
+  <div class="song-line">Mujhe Yeh Parwah Nahi</div>
+  <div class="song-line">Jo Bhi Ho Mera Anjaam Har Haal Mein</div>
+
+  <div class="song-line">Tu Chahiye Mujhe Jo Bhi Saza Mile</div>
+  <div class="song-line">Parwah Hai Phir Kise Anjaam Ki</div>
+
+  <div class="song-line">Tu Hi Armaan Tu Hi Sach Hai</div>
+  <div class="song-line">Keh Rahi Deewaniyat Hai</div>
+  <div class="song-line">Main Yeh Dil Pe Likh Chuka Hoon</div>
+  <div class="song-line">Tu Mera Hai Tu Mera Hai</div>
+
+  <div class="song-line">Tere Aage Zindagi</div>
+  <div class="song-line">Khaakh Jitni Ahamiyat Hai</div>
+  <div class="song-line">Faisla Main Kar Chuka Hu</div>
+  <div class="song-line">Tu Mera Main Bhi Hoon Bas Tera</div>
+
+  <div class="song-line">Tere Dil Pe Haq Mera Hai</div>
+  <div class="song-line">Tu Sanam Beshaq Mera</div>
+  <div class="song-line">Fir Lakeerein Ho Ya Na Ho</div>
+  <div class="song-line">Tu Mera Hai Tu Mera Hai</div>
+
+  <div class="song-line">Tu Mera Hai Tu Mera Hai</div>
+</div>
+</section>
+
+<!-- ===== SEMESTERS ===== -->
+<section id="sem1" class="page">
+  <h2>1st Semester Notes (Only)</h2>
+  <ol class="list-serial">
+    <li>Physics</li>
+    <li>Mathematics</li>
+    <li>Chemistry</li>
+    <li>English</li>
+    <li>Engineering Graphics</li>
+    <li>Yoga</li>
+  </ol>
+</section>
+
+<section id="sem2" class="page">
+  <h2>2nd Semester Notes (Only)</h2>
+  <ol class="list-serial">
+    <li>Physics</li>
+    <li>Mathematics</li>
+    <li>FEEE</li>
+    <li>Engineering Mechanics</li>
+    <li>EVS</li>
+    <li>IT System</li>
+  </ol>
+</section>
+
+<!-- ===== OTHER PAGES ===== -->
+<section id="books" class="page"><h2>Books Section</h2></section>
+<section id="pyq" class="page"><h2>PYQ Section</h2></section>
+<section id="syllabus" class="page"><h2>Syllabus Section</h2></section>
+<section id="branches" class="page"><h2>Branches: CSE | Civil | Electrical</h2></section>
+<section id="notice" class="page"><h2>Notice Board – HKP</h2></section>
+
+<footer>
+  Developed by Maruf Hassan © 2025
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('menu').classList.toggle('show');
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('menu').classList.remove('show');
+}
+
+function scrollIntro(){
+  window.location.href = "https://marufhassan123.github.io/marufhassan-site/";
+}
+
+let idx=0;
+const lines=document.querySelectorAll('.song-line');
+setInterval(()=>{
+  lines.forEach(l=>l.classList.remove('active'));
+  lines[idx].classList.add('active');
+  idx=(idx+1)%lines.length;
+},3500);
+</script>
+
+</body>
+</html>
